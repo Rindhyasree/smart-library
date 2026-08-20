@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Book Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>📚 Smart Library</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/books">Books</a>
+    <a href="/search">Search</a>
+    <a href="/issue">Issue / Return</a>
+    <a href="/recommendations">AI Recommendations</a>
+</nav>
+
+<div class="container">
+
+<h1>🤖 AI-Based Book Recommendations</h1>
+
+<p>Recommended books based on popular learning categories:</p>
+
+{% for book in books %}
+
+<div class="book">
+
+    <h2>{{ book.title }}</h2>
+
+    <p>Author: {{ book.author }}</p>
+
+    <p>Category: {{ book.category }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
